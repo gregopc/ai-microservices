@@ -113,7 +113,8 @@ services:
       CONFIG_SERVER_URL: http://config-server:8888
       EUREKA_SERVER_URL: "http://eureka-server1:8761/eureka/,http://eureka-server2:8762/eureka/"
       SPRING_DATASOURCE_URL: jdbc:postgresql://ai-service-db:5432/ai_service
-      SPRING_AI_GOOGLE_GENAI_EMBEDDING_TEXT_OPTIONS_DIMENSIONS: 768
+      SPRING_AI_GOOGLE_GENAI_EMBEDDING_TEXT_DIMENSIONS: 768
+      SPRING_AI_VECTORSTORE_PGVECTOR_DIMENSIONS: 768
     depends_on:
       config-server:
         condition: service_started
@@ -138,6 +139,17 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+    restart: unless-stopped
+
+  mcp-server:
+    build:
+      context: ../mcp-server
+      dockerfile: dockerfile
+    ports:
+      - "8083:8083"
+    environment:
+      SERVER_PORT: 8083
+      PRODUCT_HUB_URL: http://product-hub:8081
     restart: unless-stopped
 
 volumes:

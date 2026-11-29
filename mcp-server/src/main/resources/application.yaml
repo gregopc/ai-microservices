@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: mcp-server
+  ai:
+    mcp:
+      server:
+        protocol: STREAMABLE
+
+server:
+  address: 0.0.0.0
+  port: 8083
+
+product-hub:
+  base-url: ${PRODUCT_HUB_URL:http://localhost:8081}
