@@ -55,6 +55,3 @@ Thumbs.db
 *.tmp
 *.swp
 *.bak
-
-# Local application data
-data/
