@@ -47,6 +47,12 @@
             <artifactId>spring-boot-starter-graphql</artifactId>
         </dependency>
 
+        <!-- Distributed Tracing with Zipkin -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-zipkin</artifactId>
+        </dependency>
+
         <!-- Spring AI: Google Gemini -->
         <dependency>
             <groupId>org.springframework.ai</groupId>
